@@ -1,0 +1,85 @@
+import java.util.ArrayList;
+
+public class ContactManager {
+    
+    // Inner class to represent a contact
+    public static class Contact {
+        private String name;
+        private String phone;
+        private String email;
+
+        public Contact(String name, String phone, String email) {
+            this.name = name;
+            this.phone = phone;
+            this.email = email;
+        }
+
+        // Getters and Setters
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+
+        public String getPhone() { return phone; }
+        public void setPhone(String phone) { this.phone = phone; }
+
+        public String getEmail() { return email; }
+        public void setEmail(String email) { this.email = email; }
+
+        @Override
+        public String toString() {
+            return "Name: " + name + ", Phone: " + phone + ", Email: " + email;
+        }
+    }
+
+    private ArrayList<Contact> contacts;
+
+    // Constructor
+    public ContactManager() {
+        contacts = new ArrayList<>();
+    }
+
+    // Add contact
+    public void addContact(String name, String phone, String email) {
+        contacts.add(new Contact(name, phone, email));
+        System.out.println("Contact added successfully!");
+    }
+
+    // View all contacts
+    public void viewContacts() {
+        if (contacts.isEmpty()) {
+            System.out.println("No contacts found.");
+            return;
+        }
+        System.out.println("\n--- Contact List ---");
+        for (int i = 0; i < contacts.size(); i++) {
+            System.out.println((i + 1) + ". " + contacts.get(i));
+        }
+    }
+
+    // Update contact
+    public void updateContact(int index, String name, String phone, String email) {
+        if (index >= 0 && index < contacts.size()) {
+            Contact c = contacts.get(index);
+            c.setName(name);
+            c.setPhone(phone);
+            c.setEmail(email);
+            System.out.println("Contact updated successfully!");
+        } else {
+            System.out.println("Invalid contact index!");
+        }
+    }
+
+    // Delete contact
+    public void deleteContact(int index) {
+        if (index >= 0 && index < contacts.size()) {
+            contacts.remove(index);
+            System.out.println("Contact deleted successfully!");
+        } else {
+            System.out.println("Invalid contact index!");
+        }
+    }
+
+    // Get total contacts
+    public int totalContacts() {
+        return contacts.size();
+    }
+}
